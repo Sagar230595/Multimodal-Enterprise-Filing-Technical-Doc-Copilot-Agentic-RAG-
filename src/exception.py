@@ -165,13 +165,10 @@ class AccessDeniedError(CopilotBaseException):
     status_code: int = 403
 
 # if __name__ == "__main__":
-#     # Quick test of exception formatting
+# #     # Quick test of exception formatting
 #     try:
-#         raise ValueError("Simulated failure for testing.")
-#     except Exception as e:
-#         exc = CopilotBaseException(
-#             error_message=e,
-#             context={"doc_id": "12345", "page_number": 7},
-#         )
-#         print(exc.detailed_message)
-#         print(exc.to_dict())
+#         1 / 0
+#     except ZeroDivisionError as exc:
+#         raise IngestionError(exc, context={"doc_id": "AAPL_10K", "page": 42}) from exc
+#     print("This line will not be reached due to the raised exception.")
+#     print(exc.to_dict())
