@@ -127,3 +127,12 @@ def get_logger(
 
 # Convenience module-level default logger
 logger = get_logger("copilot")
+
+# if __name__== "__main__":
+#     # Quick test of logger functionality
+#     test_logger = get_logger("test_logger", log_level="DEBUG")
+#     test_logger.debug("This is a DEBUG message.")
+#     test_logger.info("This is an INFO message.")
+#     test_logger.warning("This is a WARNING message.")
+#     test_logger.error("This is an ERROR message.")
+#     test_logger.critical("This is a CRITICAL message.")
