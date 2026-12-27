@@ -1,0 +1,67 @@
+# ==============================================================================
+# Multimodal Enterprise Filing & Technical Doc Copilot (Agentic RAG)
+# Python Requirement: >= 3.12 (Workspace venv: Python 3.13.9)
+# ==============================================================================
+
+# --- Core Utilities & Configuration ---
+python-dotenv>=1.0.1             # Loads secrets (e.g. GOOGLE_API_KEY) from .env
+pydantic>=2.9.0                  # Data validation & structured LLM outputs
+pydantic-settings>=2.5.0         # Typed app config backed by environment vars
+pyyaml>=6.0.2                    # YAML config parsing
+requests>=2.32.3                 # HTTP client (e.g. SEC EDGAR downloads)
+httpx>=0.27.2                    # Async HTTP client (FastAPI <-> Streamlit SSE)
+tqdm>=4.66.5                     # Progress bars for batch PDF ingestion
+tenacity>=9.0.0                  # Automatic retries for flaky network/API calls
+
+# --- Document Parsing, Tables & Multimodal Capture ---
+docling>=2.15.0                  # Layout-aware PDF -> Markdown tables & hierarchy
+langchain-docling>=0.2.0         # DoclingLoader + HybridChunker for LangChain
+pymupdf>=1.24.10                 # High-resolution page snapshots for charts/images
+pillow>=10.4.0                   # Image handling & thumbnail resizing
+pdfplumber>=0.11.4               # Lightweight table/density inspection fallback
+boto3>=1.35.0                    # Optional MinIO / S3 storage for page snapshots
+
+# --- LangChain & LangGraph Orchestration (Google AI Studio / Gemini) ---
+langchain>=0.3.14                # Core RAG abstractions & retriever pipelines
+langchain-core>=0.3.29           # Messages, .content_blocks, Runnables, Document
+langchain-community>=0.3.14      # SQLRecordManager & community integrations
+langchain-text-splitters>=0.3.4  # Fallback text splitting utilities
+langchain-google-genai>=2.0.8    # Gemini LLM + Vision via Google AI Studio key
+google-genai>=1.0.0              # Official Google GenAI SDK
+langchain-huggingface>=0.1.2     # Dense embedding & HuggingFace wrappers
+langchain-qdrant>=0.2.0          # LangChain <-> Qdrant hybrid vector store bridge
+langchain-tavily>=0.1.0          # Tavily web search fallback node
+langgraph>=0.2.60                # Agentic StateGraph (router, grader, loops)
+langgraph-checkpoint-postgres>=2.0.10  # PostgresSaver conversation memory
+psycopg[binary,pool]>=3.2.3      # PostgreSQL driver + connection pooling
+sqlalchemy>=2.0.35               # Backend DB engine for SQLRecordManager
+
+# --- Dense/Sparse Embeddings, Vector Store & Reranking ---
+qdrant-client>=1.12.1            # Qdrant hybrid vector DB client & payload filters
+fastembed>=0.4.2                 # Fast sparse BM25 vector generation
+sentence-transformers>=3.3.1     # BGE-M3 dense model & cross-encoder reranker
+torch>=2.5.0                     # Deep learning runtime for local models
+transformers>=4.47.0             # HuggingFace model loading/tokenization
+accelerate>=1.1.0                # Optimized device loading for local models
+
+# --- FastAPI Backend & SSE Streaming ---
+fastapi>=0.115.6                 # Async REST + SSE streaming API server
+uvicorn[standard]>=0.32.1        # ASGI server to run FastAPI
+sse-starlette>=2.1.3             # Server-Sent Events helper for streaming nodes
+python-multipart>=0.0.19         # File upload support for document endpoints
+
+# --- Streamlit Frontend ---
+streamlit>=1.41.1                # Interactive copilot web UI
+pandas>=2.2.3                    # Tables for eval results & document metadata
+
+# --- LangSmith Evaluation & Observability ---
+langsmith>=0.2.7                 # Tracing & 60-question evaluation datasets
+openevals>=0.0.10                # Automated recall@k, faithfulness & abstention
+
+# --- Living Project Documentation PDF ---
+reportlab>=4.2.5                 # Generates the evolving engineering guide PDF
+
+# --- Testing & Code Quality ---
+pytest>=8.3.4                    # Unit & integration test runner
+pytest-asyncio>=0.24.0           # Async tests for FastAPI & LangGraph
+ruff>=0.8.4                      # Fast linter & formatter
